@@ -18,6 +18,34 @@ In this lab, you will build a **Full CRUD API** to manage a list of events. The 
 
 You’ll simulate database-like behavior with in-memory Python class objects and respond to all client requests with properly formatted JSON and appropriate status codes.
 
+## API Routes
+
+| Method | Route | Description | Success response |
+|---|---|---|---|
+| `POST` | `/events` | Create an event | `201` with the new event |
+| `PATCH` | `/events/<id>` | Update an event title | `200` with the updated event |
+| `DELETE` | `/events/<id>` | Delete an event | `204` with no response body |
+
+The request body for `POST` and `PATCH` must contain a non-empty `title` string:
+
+```json
+{"title": "Hackathon"}
+```
+
+Example `POST` response:
+
+```json
+{"id": 3, "title": "Hackathon"}
+```
+
+Example `PATCH` response:
+
+```json
+{"id": 1, "title": "Hackathon 2025"}
+```
+
+Missing or invalid titles return `400` with an error message. Unknown event IDs return `404` with an error message.
+
 This lab reinforces essential backend development skills including route design, data mutation, error handling, and RESTful conventions.
 
 ## Setup Instructions
